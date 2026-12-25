@@ -1,0 +1,63 @@
+.rosette-nebula {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  aspect-ratio: 600 / 378;
+  pointer-events: none;
+}
+
+.rosette-nebula::before,
+.rosette-nebula::after {
+  content: "";
+  position: absolute;
+}
+
+.rosette-nebula::before {
+  inset: -42%;
+  background: radial-gradient(closest-side, rgb(104 124 178 / 12%), rgb(83 103 141 / 6%) 49%, transparent);
+}
+
+.rosette-nebula::after {
+  inset: -14%;
+  background: radial-gradient(ellipse at center, rgb(200 92 72 / 14%), transparent 66%);
+}
+
+/* 只让星云和后方的星空做滤色混合，边缘用径向蒙版过渡。 */
+.rosette-cloud {
+  z-index: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 58%, transparent 100%);
+}
+
+@media (min-width: 67.5rem) {
+  .rosette-cloud { width: 113%; }
+}
+
+.rosette-cloud img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rosette-cloud canvas {
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rosette-cloud img { animation: rosette-drift 14s ease-in-out infinite alternate; }
+}
+
+@keyframes rosette-drift {
+  from { transform: translate3d(-1%, 0.5%, 0) scale(1.01); }
+  to { transform: translate3d(1%, -0.5%, 0) scale(1.04); }
+}
